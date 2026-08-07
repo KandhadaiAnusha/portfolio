@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anusha Kandhadai - Product Manager | Technology Consultant</title>
+  <meta name="description" content="Anusha Kandhadai — Product Manager & Technology Consultant. Cornell Tech MBA '26 · MuleSoft Architect & Ambassador · 6+ years turning ambiguous problems into shipped platforms." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060508'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='bold' font-size='26' fill='%23a78bfa' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#060508" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../assets/hero-avatar.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#top">Skip to content</a>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+  <!-- Scroll progress -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Ambient glows -->
+  <div class="orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Cursor glow (desktop) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Anusha Kandhadai — home">AK</a>
+    <a class="nav-mail" href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">in/kandhadaianusha</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#about">ABOUT</a>
+    <a href="#career">CAREER</a>
+    <a href="#work">WORK</a>
+    <a href="#stack">STACK</a>
+    <a href="#contact">CONTACT</a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener">RESUME ↓</a>
+  </div>
+
+  <!-- Social rail -->
+  <aside class="rail" aria-label="Social links">
+    <a href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+    </a>
+    <a href="https://medium.com/@kandhadaianusha06" target="_blank" rel="noopener" aria-label="Medium blog">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+    </a>
+    <a href="../assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+    </a>
+    <span class="rail-line" aria-hidden="true"></span>
+  </aside>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-avatar" data-hero-avatar></div>
+      <p class="hero-hello intro" style="--i: 0">Hello! I'm</p>
+      <h1 class="hero-name" id="heroName">
+        <span class="hero-line" data-text="ANUSHA">ANUSHA</span>
+        <span class="hero-line" data-text="KANDHADAI">KANDHADAI</span>
+      </h1>
+      <div class="hero-role intro" style="--i: 6">
+        <span class="role-a">A</span>
+        <span class="typed-wrap" aria-hidden="true"><span class="typed" id="typed"></span><span class="caret"></span></span>
+        <span class="sr-only">Product Manager · Technology Consultant · Integration Architect</span>
+      </div>
+      <p class="hero-tag intro" style="--i: 7">
+        Cornell Tech MBA '26 · MuleSoft Architect &amp; Ambassador · 6+ years turning
+        ambiguous business problems into platforms that ship.
+      </p>
+      <div class="hero-cta intro" style="--i: 8">
+        <a class="btn btn-fill" href="#work">See My Work</a>
+        <a class="btn btn-line" href="#contact">Contact Me</a>
+      </div>
+      <div class="hero-scroll intro" style="--i: 9" aria-hidden="true">
+        <div class="mouse"><span></span></div>
+        <p>scroll</p>
+      </div>
+    </section>
+
+    <!-- ============ SPECIALTY CARDS ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="spec-grid">
+          <article class="spec reveal">
+            <div class="spec-head">
+              <span class="spec-kicker">// 01</span>
+              <h2 class="grad-text">PRODUCT &amp; STRATEGY</h2>
+              <p class="spec-sub">Discovery, roadmaps &amp; go-to-market that survive reality</p>
+            </div>
+            <p class="spec-desc">
+              Leading customer research, market analysis, and product discovery for new
+              experience portfolios. Cornell Tech MBA training in product strategy, AI
+              applications, inclusive design, and digital growth — applied to real
+              engagements from Samsung TV Plus to assistive navigation.
+            </p>
+            <p class="spec-label">Skillset &amp; tools</p>
+            <ul class="chip-row">
+              <li>Customer Discovery</li><li>Market Research</li><li>Roadmapping</li>
+              <li>GTM Strategy</li><li>Design Thinking</li><li>Inclusive Design</li>
+              <li>AI Applications</li><li>Stakeholder Alignment</li>
+            </ul>
+          </article>
+
+          <article class="spec reveal" style="--rd: 0.12s">
+            <div class="spec-head">
+              <span class="spec-kicker">// 02</span>
+              <h2 class="grad-text">PLATFORMS &amp; DELIVERY</h2>
+              <p class="spec-sub">Enterprise integration architecture that scales</p>
+            </div>
+            <p class="spec-desc">
+              Six years architecting API-led platforms across hospitality, rail, media,
+              healthcare, and retail — MuleSoft SME, SAP cloud migrations, EDI operations,
+              and real-time integrations. Programs I've helped deliver have cut operating
+              costs 95%, taken partner onboarding from 10 days to 3, supported 9× partner
+              growth, and improved maintenance efficiency 80%.
+            </p>
+            <p class="spec-label">Skillset &amp; tools</p>
+            <ul class="chip-row">
+              <li>MuleSoft</li><li>Salesforce</li><li>SAP</li><li>REST APIs</li>
+              <li>EDI</li><li>RPA</li><li>Azure Pipelines</li><li>JIRA · ServiceNow</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAREER ============ -->
+    <section class="section" id="career">
+      <div class="wrap">
+        <h2 class="sec-title reveal">My career &amp;<br /><span class="grad-text">experience</span></h2>
+        <div class="tline">
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>Integration Lead — Product &amp; Digital Transformation</h3>
+                  <p class="torg">Holiday Inn Club Vacations · Orlando, FL</p>
+                </div>
+                <span class="tyear tyear-now">NOW</span>
+              </div>
+              <p class="tdesc">Leading discovery and solution planning for a new VIP member-experience portfolio — customer research, capability assessment, integration dependencies, and a phased delivery roadmap across business, product, architecture, and engineering.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>MBA — Cornell Tech</h3>
+                  <p class="torg">Cornell Johnson Graduate School of Management · NYC</p>
+                </div>
+                <span class="tyear">2026</span>
+              </div>
+              <p class="tdesc">STEM MBA in product strategy, customer discovery, AI applications, GTM, and inclusive design. Engagements on Samsung TV Plus and AI-enabled inventory intelligence. Communications Chair, Forte Fellow, founder of Book'd.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>Integration Consultant</h3>
+                  <p class="torg">Holiday Inn Club Vacations · Bengaluru</p>
+                </div>
+                <span class="tyear">2025</span>
+              </div>
+              <p class="tdesc">Point SME for MuleSoft API architecture in marketing technology. Architected a travel-aggregator platform emphasizing API reusability — significantly enhancing online acquisitions — and led cross-functional work on real-time inventory.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>Integration Consultant — EDI Operations</h3>
+                  <p class="torg">Wabtec Corporation · Bengaluru</p>
+                </div>
+                <span class="tyear">2024</span>
+              </div>
+              <p class="tdesc">Built a real-time health monitoring tool for the German rail system — live track-condition tracking for safety and maintenance. Led CSR initiatives and community tech newsletters.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>Senior Analyst — App Development &amp; Consulting</h3>
+                  <p class="torg">Accenture · India</p>
+                </div>
+                <span class="tyear">2021</span>
+              </div>
+              <p class="tdesc">Incubated new data-service APIs end-to-end across media, healthcare, manufacturing, and retail. Built reusable assets for Accenture's Innovation Tower. Head of Corporate Social Responsibility.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>SAP Consultant → SAP &amp; MuleSoft Integration Consultant</h3>
+                  <p class="torg">Tech Mahindra · Bengaluru</p>
+                </div>
+                <span class="tyear">2019</span>
+              </div>
+              <p class="tdesc">Modernized supply-chain systems with API-led architecture and SAP cloud migration. Led the offshore delivery team and automated pre-deployment checks with an RPA-based Azure pipeline.</p>
+            </div>
+          </article>
+
+          <article class="titem reveal">
+            <div class="tcard">
+              <div class="trow">
+                <div>
+                  <h3>IT Analyst — .NET</h3>
+                  <p class="torg">Capgemini · Bengaluru</p>
+                </div>
+                <span class="tyear">2018</span>
+              </div>
+              <p class="tdesc">Automated a manual railway booking system end-to-end — 40% faster bookings and measurably better data accuracy.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <h2 class="sec-title reveal">My <span class="grad-text">Work</span></h2>
+        <div class="works">
+
+          <article class="witem reveal">
+            <span class="wnum">01</span>
+            <div class="wbody">
+              <div class="wtop">
+                <h3>VIP Member Experiences</h3>
+                <span class="wtag">Product Discovery</span>
+              </div>
+              <p class="wdesc">Discovery and solution planning for a new portfolio of VIP experiences for vacation-ownership members — from unmet-need research to a phased experience &amp; delivery roadmap.</p>
+              <p class="wlabel">Focus areas</p>
+              <p class="wtools">Customer Research · Market Analysis · Capability Assessment · Roadmapping</p>
+            </div>
+            <span class="warrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="witem reveal">
+            <span class="wnum">02</span>
+            <div class="wbody">
+              <div class="wtop">
+                <h3>Travel Aggregator Platform</h3>
+                <span class="wtag">Platform Strategy</span>
+              </div>
+              <p class="wdesc">API-reusability-first integration platform for hospitality — significantly enhancing online acquisitions, with real-time inventory integrations live across the portfolio.</p>
+              <p class="wlabel">Focus areas</p>
+              <p class="wtools">MuleSoft · API Reusability · Real-time Inventory · Partner Onboarding</p>
+            </div>
+            <span class="warrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="witem reveal">
+            <span class="wnum">03</span>
+            <div class="wbody">
+              <div class="wtop">
+                <h3>Samsung TV Plus — Growth</h3>
+                <span class="wtag">Product Strategy</span>
+              </div>
+              <p class="wdesc">Product &amp; strategy engagement on interactive media at Cornell Tech — customer discovery, engagement analysis, and go-to-market recommendations for streaming at scale.</p>
+              <p class="wlabel">Focus areas</p>
+              <p class="wtools">Customer Discovery · Digital Growth · GTM Strategy · Interactive Media</p>
+            </div>
+            <span class="warrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="witem reveal">
+            <span class="wnum">04</span>
+            <div class="wbody">
+              <div class="wtop">
+                <h3>Compass Navigation Glasses</h3>
+                <span class="wtag">Inclusive Design</span>
+              </div>
+              <p class="wdesc">Redesigned Meta glasses into an assistive navigation concept for blind and low-vision users — grounded in user research and lived experience, designing with users, not assumptions.</p>
+              <p class="wlabel">Focus areas</p>
+              <p class="wtools">User Research · Accessibility · Wearables · Product Definition</p>
+            </div>
+            <span class="warrow" aria-hidden="true">↗</span>
+          </article>
+
+          <article class="witem reveal">
+            <span class="wnum">05</span>
+            <div class="wbody">
+              <div class="wtop">
+                <h3>Rail Health Monitoring</h3>
+                <span class="wtag">IoT Tooling</span>
+              </div>
+              <p class="wdesc">Real-time health monitoring for the German rail system — live track-condition telemetry supporting safety and predictive maintenance for critical infrastructure.</p>
+              <p class="wlabel">Focus areas</p>
+              <p class="wtools">Real-time Telemetry · EDI Operations · Safety · Predictive Maintenance</p>
+            </div>
+            <span class="warrow" aria-hidden="true">↗</span>
+          </article>
+
+        </div>
+
+        <div class="works-more reveal">
+          <p>Want to see more?</p>
+          <p class="works-more-sub">Engagements across media, healthcare, manufacturing &amp; retail</p>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">Full History on LinkedIn →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TECH STACK ============ -->
+    <section class="section" id="stack">
+      <div class="wrap">
+        <h2 class="sec-title reveal"><span class="grad-text">Tech</span> Stack</h2>
+      </div>
+      <div class="stack-marquee" aria-hidden="true">
+        <div class="stack-track">
+          <span>MuleSoft</span><span>Salesforce</span><span>SAP</span><span>REST APIs</span>
+          <span>EDI</span><span>RPA</span><span>Azure Pipelines</span><span>JIRA</span>
+          <span>ServiceNow</span><span>GitHub</span><span>Groovy</span><span>.NET</span>
+          <span>MuleSoft</span><span>Salesforce</span><span>SAP</span><span>REST APIs</span>
+          <span>EDI</span><span>RPA</span><span>Azure Pipelines</span><span>JIRA</span>
+          <span>ServiceNow</span><span>GitHub</span><span>Groovy</span><span>.NET</span>
+        </div>
+      </div>
+      <div class="stack-marquee stack-marquee-rev" aria-hidden="true">
+        <div class="stack-track">
+          <span>Product Discovery</span><span>Roadmapping</span><span>GTM Strategy</span>
+          <span>Design Thinking</span><span>Inclusive Design</span><span>AI Applications</span>
+          <span>Agile Delivery</span><span>Customer Research</span><span>Stakeholder Management</span>
+          <span>Product Discovery</span><span>Roadmapping</span><span>GTM Strategy</span>
+          <span>Design Thinking</span><span>Inclusive Design</span><span>AI Applications</span>
+          <span>Agile Delivery</span><span>Customer Research</span><span>Stakeholder Management</span>
+        </div>
+      </div>
+      <p class="sr-only">Tech stack: MuleSoft, Salesforce, SAP, REST APIs, EDI, RPA, Azure Pipelines, JIRA, ServiceNow, GitHub, Groovy, .NET, Product Discovery, Roadmapping, GTM Strategy, Design Thinking, Inclusive Design, AI Applications, Agile Delivery, Customer Research, Stakeholder Management.</p>
+    </section>
+
+    <!-- ============ CONTACT CTA ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-inner">
+        <h2 class="contact-big reveal">LET'S BUILD<br /><span class="grad-text">WHAT'S NEXT</span></h2>
+        <p class="contact-sub reveal">
+          Open to Product Management &amp; Consulting roles — where technical depth meets
+          product strategy. Love APIs, inclusive design, business, and NYC.
+        </p>
+        <div class="contact-cta reveal">
+          <a class="btn btn-fill btn-big" href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">Hire Me →</a>
+          <a class="btn btn-line btn-big" href="https://medium.com/@kandhadaianusha06" target="_blank" rel="noopener">Read My Writing →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <p class="foot-name">ANUSHA<span class="grad-text">KANDHADAI</span></p>
+      <div class="foot-grid">
+        <div>
+          <p class="foot-label">Connect</p>
+          <a href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div>
+          <p class="foot-label">Location</p>
+          <p class="foot-text">Orlando, Florida, USA</p>
+        </div>
+        <div>
+          <p class="foot-label">Social</p>
+          <div class="foot-social">
+            <a href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://medium.com/@kandhadaianusha06" target="_blank" rel="noopener">Medium</a>
+            <a href="../assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>Designed &amp; developed with <span class="grad-text">♥</span></p>
+        <p>© <span id="year">2026</span> Anusha Kandhadai</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating resume -->
+  <a class="resume-float" href="../assets/resume.pdf" target="_blank" rel="noopener">RESUME <span aria-hidden="true">↓</span></a>
+
+  <script src="script.js"></script>
+  <script>
+    window.HERO_AVATAR = {
+      base: "../assets/character/",
+      caption: {
+        title: "Hello! I'm Anusha \u{1F44B}",
+        text: "Scroll for the good stuff, or",
+        ctaHref: "#contact",
+        ctaText: "say hello →",
+      },
+    };
+  </script>
+  <script src="../assets/hero-avatar.js" defer></script>
+</body>
+</html>
