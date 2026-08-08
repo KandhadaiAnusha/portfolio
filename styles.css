@@ -33,9 +33,6 @@
   --ha-shadow: 0 4px 10px rgba(29, 35, 32, 0.1), 0 16px 44px rgba(29, 35, 32, 0.18);
 }
 
-.hero-avatar-caption { font-family: var(--serif); }
-.hero-avatar-caption strong { font-family: var(--serif); }
-.hero-avatar-caption a { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -272,7 +269,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 /* ---------- Cover ---------- */
 .cover {
   position: relative;
-  padding: 90px 0 110px;
+  padding: 56px 0 110px;
   overflow: hidden;
 }
 .contours {
@@ -290,7 +287,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   color: var(--muted);
   border-bottom: 1px solid var(--line);
   padding-bottom: 16px;
-  margin-bottom: 54px;
+  margin-bottom: 34px;
 }
 .meta-dot { color: var(--red); }
 .cover-head {
@@ -306,29 +303,9 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
   align-items: center;
   gap: 14px;
 }
-.cover-photo {
+.cover-portrait {
   position: relative;
-  width: 148px;
-  padding: 10px 10px 16px;
-  background: var(--paper-2);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  transform: rotate(3deg);
-  transition: transform 0.4s var(--ease);
-}
-.cover-photo:hover { transform: rotate(0deg); }
-.cover-photo .hero-avatar { max-width: 100%; }
-.cover-photo .hero-avatar-caption {
-  left: auto;
-  right: calc(100% + 18px);
-  bottom: auto;
-  top: 6%;
-  width: 220px;
-  transform: translate(8px, 0) rotate(-1deg);
-  z-index: 20;
-}
-.cover-photo .hero-avatar.caption-open .hero-avatar-caption {
-  transform: translate(0, 0) rotate(-1deg);
+  width: 250px;
 }
 .cover-name {
   font-size: calc(clamp(38px, 6vw, 78px) - 5px);
@@ -340,7 +317,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .cover-name span { display: block; }
 @media (min-width: 900px) {
   .cover-head { justify-content: space-between; }
-  .cover-photo { width: 220px; }
+  .cover-portrait { width: 340px; }
   .cover-name { font-size: calc(clamp(58px, 6.5vw, 112px) - 5px); }
   .cover-thesis { max-width: 900px; }
 }
@@ -368,7 +345,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .cover-thesis {
   font-size: clamp(26px, 3.6vw, 42px);
   font-weight: 400;
-  margin-top: 26px;
+  margin-top: 36px;
   max-width: 720px;
 }
 .cover-thesis em { font-style: italic; color: var(--red); }
@@ -840,29 +817,10 @@ section { scroll-margin-top: 84px; }
   .log-ver { grid-auto-flow: column; align-items: center; gap: 14px; }
 }
 @media (max-width: 560px) {
-  .cover-head { flex-direction: column-reverse; }
+  .cover-head { flex-direction: column-reverse; align-items: flex-start; }
   .cover-side { flex-direction: row; align-self: flex-end; gap: 16px; }
   .stamp { margin-top: 0; }
-  /* transform: none is required here, not just cosmetic — a transformed
-     ancestor becomes the containing block for position:fixed descendants,
-     which would trap the caption toast inside this tiny photo box instead
-     of the viewport. Must out-specificity .reveal.in's own translateY(0). */
-  .cover-photo { width: 108px; padding: 7px 7px 12px; }
-  .cover-photo.reveal,
-  .cover-photo.reveal.in { transform: none; }
-  /* Column-reversed cover-head stacks the photo right above the name —
-     float the caption as a fixed bottom toast so it can't overlap either. */
-  .cover-photo .hero-avatar-caption {
-    position: fixed;
-    left: 16px; right: 16px; bottom: 16px;
-    top: auto;
-    width: auto; max-width: none;
-    transform: translateY(14px) rotate(0deg);
-    z-index: 120;
-  }
-  .cover-photo .hero-avatar.caption-open .hero-avatar-caption {
-    transform: translateY(0) rotate(0deg);
-  }
+  .cover-portrait { width: 190px; }
 }
 
 @media (max-width: 560px) {

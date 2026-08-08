@@ -1,16 +1,12 @@
 /* ============================================================
-   Inline hero avatar.
-   Frames crossfade in place: neutral → blink (idle) → wave+smile (on scroll).
-   Theme via CSS custom properties, set per-site:
-     --ha-caption-bg, --ha-caption-ink, --ha-caption-border,
-     --ha-caption-accent, --ha-glow, --ha-shadow
+   Hero avatar — full-bleed portrait cutout, no card chrome.
+   Layers: neutral portrait / blink portrait / wave (body + hand).
+   The hand layer rotates at the wrist for a real wave.
    ============================================================ */
 
 .hero-avatar {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
   opacity: 0;
   transform: translateY(18px);
   animation: haIntro 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
@@ -18,141 +14,83 @@
 @keyframes haIntro {
   to { opacity: 1; transform: none; }
 }
-/* Once the intro finishes, JS drops the animation entirely (see ha-settled
-   below). A forwards-filled transform animation resolves to an identity
-   matrix rather than the literal `none`, which still makes the element a
-   containing block for position:fixed descendants — that would trap our
-   caption toast instead of letting it anchor to the viewport. */
-.hero-avatar.ha-settled { animation: none; opacity: 1; transform: none; }
-.static-mode .hero-avatar,
-.hero-avatar[data-no-intro] {
-  opacity: 1;
-  transform: none;
-  animation: none;
-}
 
-.hero-avatar-frame {
+.ha-stage {
   position: relative;
-  aspect-ratio: 2 / 3;
   width: 100%;
+  aspect-ratio: 2 / 3; /* portraits are 1024x1536 */
+  cursor: pointer;
 }
 
-.hero-avatar-frame img {
+.ha-frame {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: top center;
-  opacity: 0;
-  transition: opacity 0.32s ease;
-  pointer-events: none;
-  -webkit-user-drag: none;
+  object-position: bottom center;
   user-select: none;
-}
-.hero-avatar-frame img.ha-active { opacity: 1; }
-
-/* Soft glow behind her, themeable per site */
-.hero-avatar-frame::before {
-  content: "";
-  position: absolute;
-  inset: 6% 4% 18% 4%;
-  background: var(--ha-glow, radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.14), transparent 68%));
-  filter: blur(6px);
-  z-index: -1;
-  border-radius: 50%;
+  -webkit-user-drag: none;
 }
 
-/* Wave wiggle */
-.hero-avatar.is-waving .hero-avatar-frame {
-  animation: haWiggle 0.6s ease-in-out 3;
-  transform-origin: 50% 92%;
-}
-@keyframes haWiggle {
-  0%, 100% { transform: rotate(0deg); }
-  30% { transform: rotate(-2.2deg); }
-  70% { transform: rotate(2.2deg); }
-}
-
-/* ---------- Caption ---------- */
-.hero-avatar-caption {
-  position: absolute;
-  left: 50%;
-  bottom: 6%;
-  transform: translate(-50%, 8px);
-  max-width: 250px;
-  width: max-content;
-  background: var(--ha-caption-bg, #ffffff);
-  color: var(--ha-caption-ink, #1a1a1a);
-  border: var(--ha-caption-border, 1px solid rgba(0, 0, 0, 0.08));
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  box-shadow: var(--ha-shadow, 0 14px 34px rgba(0, 0, 0, 0.28));
+/* Blink flashes on top of the neutral frame */
+.ha-blink {
   opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.4s;
-  z-index: 2;
+  transition: opacity 70ms linear;
 }
-.hero-avatar.caption-open .hero-avatar-caption {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
-.hero-avatar-caption strong {
-  display: block;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-.hero-avatar-caption a {
-  color: var(--ha-caption-accent, #7c3aed);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1.5px solid currentColor;
-}
-.hero-avatar-caption a:hover { opacity: 0.75; }
+.is-blinking .ha-blink { opacity: 1; }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 1024px) {
-  .hero-avatar { max-width: 320px; }
+/* Wave layer: the square wave art (1024x1024) is mapped onto the 2:3
+   stage — scaled 1.3x and centred so her head lines up with the
+   realistic portrait's head. */
+.ha-wave {
+  position: absolute;
+  left: -15%;
+  top: 1.3%;
+  width: 130%;
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  pointer-events: none;
 }
-@media (max-width: 640px) {
-  .hero-avatar { max-width: 260px; }
-  /* Below ~640px, float the caption as a fixed bottom toast so it can never
-     collide with tightly-stacked hero content. */
-  .hero-avatar-caption {
-    position: fixed;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    top: auto;
-    transform: translateY(14px);
-    width: auto;
-    max-width: none;
-    font-size: 13px;
-    padding: 13px 16px;
-    z-index: 120;
-  }
-  .hero-avatar.caption-open .hero-avatar-caption {
-    transform: translateY(0);
-  }
+.ha-wave img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ha-neutral { transition: opacity 0.24s ease; }
+.is-waving .ha-wave { opacity: 1; }
+.is-waving .ha-neutral,
+.is-waving .ha-blink { opacity: 0; }
+
+/* The hand sits UNDER the body layer so the cuff hides the wrist seam.
+   Pivot = wrist centre at (227, 701) of the 1024x1024 art. */
+.ha-hand { transform-origin: 22.2% 68.5%; }
+.is-waving .ha-hand {
+  animation: haWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s;
+}
+@keyframes haWave {
+  0%   { transform: rotate(0deg); }
+  12%  { transform: rotate(16deg); }
+  28%  { transform: rotate(-10deg); }
+  44%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-8deg); }
+  76%  { transform: rotate(11deg); }
+  100% { transform: rotate(0deg); }
 }
 
 /* ---------- Static & reduced motion ---------- */
-.static-mode .hero-avatar-caption {
+.static-mode .hero-avatar {
   opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition: none;
+  transform: none;
+  animation: none;
 }
-.static-mode .hero-avatar-frame img { transition: none; }
-
 @media (prefers-reduced-motion: reduce) {
   .hero-avatar { opacity: 1; transform: none; animation: none; }
-  .hero-avatar.is-waving .hero-avatar-frame { animation: none; }
-  .hero-avatar-frame img { transition: none; }
-  .hero-avatar-caption { transition: none; }
+  .ha-blink, .ha-neutral, .ha-wave { transition: none; }
+  .is-waving .ha-hand { animation: none; }
 }
