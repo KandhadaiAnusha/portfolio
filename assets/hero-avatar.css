@@ -1,14 +1,5 @@
 /* ============================================================
-   Hero avatar — one SVG, one portrait, one animated arm.
-
-   The portrait image never changes; only <g class="ha-arm">
-   rotates about her elbow, so there is no crossfade between two
-   drawings to notice. The arm starts swung down out of the
-   viewBox (clipped) and sweeps up into frame.
-
-   Coordinates are viewBox user units (the artwork is 1024x1024):
-     arm placed at x=100 y=260, 422x596, layered UNDER the portrait
-     elbow pivot  205, 743
+   Hero avatar — static neutral portrait, no animation.
    ============================================================ */
 
 .ha {
@@ -18,48 +9,4 @@
   /* Feather the artwork's hard bottom crop into the page. */
   -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
   mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
-}
-.hero-avatar { cursor: pointer; }
-
-/* Resting state: arm swung down behind her body / off the bottom of
-   the viewBox, where the portrait and the SVG edge hide it. This is
-   also the no-JS state. */
-.ha-arm {
-  transform-box: view-box;
-  transform-origin: 205px 743px;
-  transform: rotate(-95deg);
-  opacity: 0;
-}
-
-/* Raise, wave, and HOLD the raised pose (fill-mode: forwards).
-   JS clears .is-waving only once she scrolls out of view. */
-.is-waving .ha-arm {
-  animation: haWave 3.1s ease-in-out forwards;
-}
-@keyframes haWave {
-  0%   { transform: rotate(-95deg); opacity: 0; }
-  5%   { opacity: 1; }
-  24%  { transform: rotate(-14deg); }  /* sweep up, slight overshoot */
-  36%  { transform: rotate(-30deg); }
-  48%  { transform: rotate(-13deg); }
-  60%  { transform: rotate(-28deg); }
-  72%  { transform: rotate(-15deg); }
-  84%  { transform: rotate(-27deg); }
-  100% { transform: rotate(-22deg); opacity: 1; }  /* settles, stays up */
-}
-
-/* ---------- Static & reduced motion: hold the pose, skip the motion ---------- */
-.static-mode .hero-avatar { cursor: default; }
-.static-mode .is-waving .ha-arm,
-.static-mode.is-waving .ha-arm {
-  animation: none;
-  transform: rotate(-22deg);
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .is-waving .ha-arm {
-    animation: none;
-    transform: rotate(-22deg);
-    opacity: 1;
-  }
 }
