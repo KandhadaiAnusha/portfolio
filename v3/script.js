@@ -223,12 +223,11 @@
   if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
 
-    // 2×2 dots pop in like a partner placing magnets on a whiteboard.
+    // 2×2 dots pop in together like a partner placing all the magnets at once.
     gsap.from(".dot .dot-mark", {
       scale: 0,
       duration: 0.6,
       ease: "back.out(2.2)",
-      stagger: 0.14,
       scrollTrigger: { trigger: ".matrix-stage", start: "top 70%" },
     });
 
