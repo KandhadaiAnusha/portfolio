@@ -1,12 +1,33 @@
 /* ============================================================
    Hero avatar — full-bleed portrait cutout, no card chrome.
-   Layers: neutral portrait / wave (body + hand).
-   The hand layer swings from the elbow for a real wave.
+   A static <img> in the markup is the no-JS fallback; JS layers
+   the wave art (body + hand) on top. The hand swings from the
+   elbow for a real wave.
    ============================================================ */
 
-.hero-avatar {
+/* Static fallback sizing — applies before (and without) JS. The
+   in-flow portrait img gives the mount its height, so nothing here
+   depends on aspect-ratio support. */
+[data-hero-avatar] {
   position: relative;
   width: 100%;
+}
+[data-hero-avatar] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* Feather the artwork's hard bottom crop into the page; also hides
+     the 3% head-alignment offset between the two artworks' bottom
+     edges during the wave crossfade. */
+  -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
+}
+
+/* JS-enhanced state */
+.hero-avatar {
+  cursor: pointer;
   opacity: 0;
   transform: translateY(18px);
   animation: haIntro 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
@@ -15,23 +36,7 @@
   to { opacity: 1; transform: none; }
 }
 
-.ha-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* both artworks are 1024x1024 */
-  cursor: pointer;
-}
-
-.ha-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  user-select: none;
-  -webkit-user-drag: none;
-}
+.ha-neutral { transition: opacity 0.24s ease; }
 
 /* Wave layer shares the neutral art's canvas; nudged up 3% so the two
    drawings' heads line up during the crossfade. */
@@ -48,13 +53,9 @@
 .ha-wave img {
   position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
-.ha-neutral { transition: opacity 0.24s ease; }
 .is-waving .ha-wave { opacity: 1; }
 .is-waving .ha-neutral { opacity: 0; }
 
@@ -80,6 +81,7 @@
   opacity: 1;
   transform: none;
   animation: none;
+  cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-avatar { opacity: 1; transform: none; animation: none; }

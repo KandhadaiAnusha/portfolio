@@ -23,14 +23,6 @@
 
   --sheet: 1080px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Hero avatar theme */
-  --ha-caption-bg: var(--paper-2);
-  --ha-caption-ink: var(--ink);
-  --ha-caption-border: 1px solid var(--line);
-  --ha-caption-accent: var(--red);
-  --ha-glow: radial-gradient(ellipse at 50% 38%, rgba(200, 64, 31, 0.1), transparent 68%);
-  --ha-shadow: 0 4px 10px rgba(29, 35, 32, 0.1), 0 16px 44px rgba(29, 35, 32, 0.18);
 }
 
 
