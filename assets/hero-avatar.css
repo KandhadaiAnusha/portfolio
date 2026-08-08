@@ -1,90 +1,64 @@
 /* ============================================================
-   Hero avatar — full-bleed portrait cutout, no card chrome.
-   A static <img> in the markup is the no-JS fallback; JS layers
-   the wave art (body + hand) on top. The hand swings from the
-   elbow for a real wave.
+   Hero avatar — one SVG, one portrait, one animated arm.
+
+   The portrait image never changes; only <g class="ha-arm">
+   rotates about her elbow, so there is no crossfade between two
+   drawings to notice. The arm starts swung down out of the
+   viewBox (clipped) and sweeps up into frame.
+
+   Coordinates are viewBox user units (the artwork is 1024x1024):
+     arm placed at x=40 y=260, 422x596
+     elbow pivot  68, 779
    ============================================================ */
 
-/* Static fallback sizing — applies before (and without) JS. The
-   in-flow portrait img gives the mount its height, so nothing here
-   depends on aspect-ratio support. */
-[data-hero-avatar] {
-  position: relative;
-  width: 100%;
-}
-[data-hero-avatar] img {
+.ha {
   display: block;
   width: 100%;
   height: auto;
-  user-select: none;
-  -webkit-user-drag: none;
-  /* Feather the artwork's hard bottom crop into the page; also hides
-     the 3% head-alignment offset between the two artworks' bottom
-     edges during the wave crossfade. */
+  /* Feather the artwork's hard bottom crop into the page. */
   -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
   mask-image: linear-gradient(180deg, #000 88%, transparent 99%);
 }
+.hero-avatar { cursor: pointer; }
 
-/* JS-enhanced state */
-.hero-avatar {
-  cursor: pointer;
+/* Resting state: arm swung down past the left edge of the viewBox,
+   where the SVG clips it. This is also the no-JS state. */
+.ha-arm {
+  transform-box: view-box;
+  transform-origin: 68px 779px;
+  transform: rotate(-95deg);
   opacity: 0;
-  transform: translateY(18px);
-  animation: haIntro 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-}
-@keyframes haIntro {
-  to { opacity: 1; transform: none; }
 }
 
-.ha-neutral { transition: opacity 0.24s ease; }
-
-/* Wave layer shares the neutral art's canvas; nudged up 3% so the two
-   drawings' heads line up during the crossfade. */
-.ha-wave {
-  position: absolute;
-  left: 0;
-  top: -3%;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  opacity: 0;
-  transition: opacity 0.24s ease;
-  pointer-events: none;
-}
-.ha-wave img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-.is-waving .ha-wave { opacity: 1; }
-.is-waving .ha-neutral { opacity: 0; }
-
-/* The hand sits UNDER the body layer so the cuff hides the wrist seam.
-   Pivot at the elbow (240, 860 of the 1024x1024 art) so the whole hand
-   arcs side to side rather than tilting at the wrist. */
-.ha-hand { transform-origin: 23.4% 84%; }
-.is-waving .ha-hand {
-  animation: haWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s;
+/* Raise, wave, and HOLD the raised pose (fill-mode: forwards).
+   JS clears .is-waving only once she scrolls out of view. */
+.is-waving .ha-arm {
+  animation: haWave 3.1s ease-in-out forwards;
 }
 @keyframes haWave {
-  0%   { transform: rotate(0deg); }
-  12%  { transform: rotate(10deg); }
-  28%  { transform: rotate(-7deg); }
-  44%  { transform: rotate(9deg); }
-  60%  { transform: rotate(-5deg); }
-  76%  { transform: rotate(7deg); }
-  100% { transform: rotate(0deg); }
+  0%   { transform: rotate(-95deg); opacity: 0; }
+  5%   { opacity: 1; }
+  24%  { transform: rotate(-5deg); }   /* sweep up, slight overshoot */
+  36%  { transform: rotate(-21deg); }
+  48%  { transform: rotate(-4deg); }
+  60%  { transform: rotate(-20deg); }
+  72%  { transform: rotate(-5deg); }
+  84%  { transform: rotate(-17deg); }
+  100% { transform: rotate(-11deg); opacity: 1; }  /* settles, stays up */
 }
 
-/* ---------- Static & reduced motion ---------- */
-.static-mode .hero-avatar {
-  opacity: 1;
-  transform: none;
+/* ---------- Static & reduced motion: hold the pose, skip the motion ---------- */
+.static-mode .hero-avatar { cursor: default; }
+.static-mode .is-waving .ha-arm,
+.static-mode.is-waving .ha-arm {
   animation: none;
-  cursor: default;
+  transform: rotate(-11deg);
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-avatar { opacity: 1; transform: none; animation: none; }
-  .ha-neutral, .ha-wave { transition: none; }
-  .is-waving .ha-hand { animation: none; }
+  .is-waving .ha-arm {
+    animation: none;
+    transform: rotate(-11deg);
+    opacity: 1;
+  }
 }

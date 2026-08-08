@@ -1,99 +1,80 @@
 /* ============================================================
-   Hero avatar — layered portrait cutout with a waving hand.
-   Progressive enhancement over a static <img> inside
-   [data-hero-avatar] (the no-JS fallback).
+   Hero avatar wave state machine.
 
-   Assets (assets/avatar/):
-     neutral.webp    resting portrait (in the HTML)
-     wave-body.webp  wave portrait, raised hand removed
-     wave-hand.webp  the raised hand, swings from the elbow
+   The SVG (portrait + arm) is in the markup, so no-JS visitors
+   get the resting portrait. This only drives the wave:
 
-   Behavior:
-   - Load: neutral portrait (already in the markup).
-   - Wave layers fetch after the portrait loads; triggers arm only
-     once they are decoded, so the swap can never flash blank.
-   - First scroll while the hero is on screen (or a tap on her):
-     wave art crossfades in, the hand swings, then settles back.
+   - Scrolling while she is on screen raises the arm; it waves,
+     then HOLDS the raised pose.
+   - Once she scrolls fully out of view, the arm resets (unseen)
+     and re-arms, so scrolling back to her waves again.
+   - Clicking her replays the wave too.
    ============================================================ */
 (function () {
   "use strict";
 
-  const base = (window.HERO_AVATAR && window.HERO_AVATAR.base) || "assets/avatar/";
   const mount = document.querySelector("[data-hero-avatar]");
   if (!mount) return;
 
   const isStatic = new URLSearchParams(location.search).has("static");
-  const rmq = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   mount.classList.add("hero-avatar");
-  if (isStatic) return; // static mode: just the portrait
 
-  /* ---------- Wave state ---------- */
-  const wave = () => {
-    if (mount.classList.contains("is-waving")) return;
+  let waving = false;
+  let ratio = 1;
+  let scrolled = false;
+
+  const start = () => {
+    if (waving) return;
+    waving = true;
     mount.classList.add("is-waving");
-    /* fade-in 0.24s + hand swing 1.8s + a short hold, then settle back.
-       Read the media query live so an OS-level toggle mid-session can't
-       desync this timeout from the CSS animation. */
-    setTimeout(
-      () => mount.classList.remove("is-waving"),
-      rmq.matches ? 1400 : 2450
-    );
   };
 
-  const heroVisible = () => {
-    const r = mount.getBoundingClientRect();
-    return r.bottom > 0 && r.top < window.innerHeight;
+  const reset = () => {
+    if (!waving) return;
+    waving = false;
+    mount.classList.remove("is-waving");
+    /* Flush the removal so re-adding the class restarts the
+       animation rather than continuing the finished one. */
+    void mount.getBoundingClientRect();
   };
 
-  /* Arm the triggers only after both wave frames are decoded. The scroll
-     listener stays armed until a scroll happens while the hero is on
-     screen — an anchor jump or scroll restoration with the hero off
-     screen must not consume the one wave. */
-  let armed = false;
-  const arm = () => {
-    if (armed) return;
-    armed = true;
-    const onScroll = () => {
-      if (window.scrollY > 40 && heroVisible()) {
-        wave();
-        window.removeEventListener("scroll", onScroll);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    mount.addEventListener("click", wave);
-  };
-
-  /* ---------- Build the wave layer after the portrait loads ---------- */
-  let built = false;
-  const buildWave = () => {
-    if (built) return;
-    built = true;
-    const layer = document.createElement("div");
-    layer.className = "ha-wave";
-    layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML =
-      `<img class="ha-hand" src="${base}wave-hand.webp" alt="" width="1024" height="1024" />` +
-      `<img class="ha-body" src="${base}wave-body.webp" alt="" width="1024" height="1024" />`;
-    mount.appendChild(layer);
-    /* Arm once both frames have loaded. (Not img.decode() — browsers may
-       queue that indefinitely for hidden tabs, which would leave the
-       wave permanently unarmed.) */
-    const whenLoaded = (im) =>
-      new Promise((resolve) => {
-        if (im.complete) return resolve();
-        im.addEventListener("load", resolve, { once: true });
-        im.addEventListener("error", resolve, { once: true });
-      });
-    const frames = Array.from(layer.querySelectorAll("img"));
-    Promise.all(frames.map(whenLoaded)).then(arm);
-  };
-
-  const portrait = mount.querySelector("img");
-  if (!portrait || portrait.complete) {
-    buildWave();
-  } else {
-    portrait.addEventListener("load", buildWave, { once: true });
-    portrait.addEventListener("error", buildWave, { once: true });
+  if (isStatic) {
+    start();
+    return;
   }
+
+  /* Wave once the user has scrolled at all AND she is properly in view. */
+  const maybeWave = () => {
+    if (scrolled && ratio >= 0.4) start();
+  };
+
+  /* The observer both resets her (once she is completely gone) and
+     re-triggers the wave when she comes back. Re-entry has to be driven
+     from here, not from the scroll handler: the observer updates
+     asynchronously, so a scroll event that brings her back on screen
+     still sees the stale off-screen state. */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        ratio = e.intersectionRatio;
+        if (!e.isIntersecting) reset();
+        else maybeWave();
+      },
+      { threshold: [0, 0.4] }
+    ).observe(mount);
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (window.scrollY > 40) {
+        scrolled = true;
+        maybeWave();
+      }
+    },
+    { passive: true }
+  );
+
+  mount.addEventListener("click", start);
 })();
