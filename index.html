@@ -68,14 +68,16 @@
           </h1>
           <div class="cover-side">
             <div class="cover-portrait reveal">
-              <!-- One drawing, one overlaid arm. The portrait never swaps —
-                   only the <g class="ha-arm"> rotates about her elbow. -->
+              <!-- One drawing, one arm layered BEHIND it. Only the
+                   <g class="ha-arm"> rotates about her elbow; the portrait
+                   occludes the arm's lower end, so the hand appears raised
+                   from behind her shoulder. -->
               <svg class="ha" viewBox="0 0 1024 1024" data-hero-avatar
                    role="img" aria-label="Illustrated portrait of Anusha Kandhadai">
-                <image href="assets/avatar/neutral.webp" x="0" y="0" width="1024" height="1024" />
                 <g class="ha-arm">
-                  <image href="assets/avatar/arm.webp" x="40" y="260" width="422" height="596" />
+                  <image href="assets/avatar/arm.webp" x="100" y="260" width="422" height="596" />
                 </g>
+                <image href="assets/avatar/neutral.webp" x="0" y="0" width="1024" height="1024" />
               </svg>
             </div>
           </div>
