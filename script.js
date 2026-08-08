@@ -159,6 +159,71 @@
     });
   });
 
+  /* ---------- Case operating model ---------- */
+  const methodShell = document.querySelector(".method-scroll-shell");
+  const methodSteps = [...document.querySelectorAll("[data-method-step]")];
+  const methodPanels = [...document.querySelectorAll("[data-method-panel]")];
+  const methodTrackFill = document.getElementById("methodTrackFill");
+  const methodActiveIndex = document.getElementById("methodActiveIndex");
+  const methodActiveCount = document.getElementById("methodActiveCount");
+  let activeMethodStep = 0;
+
+  const setMethodStage = (index) => {
+    const next = Math.max(0, Math.min(index, methodSteps.length - 1));
+    activeMethodStep = next;
+
+    methodSteps.forEach((step, i) => {
+      const active = i === next;
+      step.classList.toggle("is-active", active);
+      step.classList.toggle("is-complete", i < next);
+      step.setAttribute("aria-selected", String(active));
+      step.tabIndex = active ? 0 : -1;
+    });
+
+    methodPanels.forEach((panel, i) => {
+      const active = i === next;
+      panel.hidden = !active;
+      panel.classList.toggle("is-active", active);
+    });
+
+    const label = String(next + 1).padStart(2, "0");
+    if (methodActiveIndex) methodActiveIndex.textContent = label;
+    if (methodActiveCount) methodActiveCount.textContent = label;
+  };
+
+  const scrollToMethodStage = (index) => {
+    setMethodStage(index);
+    if (!methodShell || prefersReducedMotion) return;
+    const start = window.scrollY + methodShell.getBoundingClientRect().top;
+    const distance = Math.max(methodShell.offsetHeight - window.innerHeight, 0);
+    const progress = index === 0 ? 0 : (index + 0.08) / methodSteps.length;
+    window.scrollTo({ top: start + distance * progress, behavior: "smooth" });
+  };
+
+  methodSteps.forEach((step, index) => {
+    step.addEventListener("click", () => scrollToMethodStage(index));
+    step.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const next = (index + delta + methodSteps.length) % methodSteps.length;
+      methodSteps[next].focus();
+      scrollToMethodStage(next);
+    });
+  });
+
+  const updateMethodOnScroll = () => {
+    if (!methodShell || prefersReducedMotion) return;
+    const rect = methodShell.getBoundingClientRect();
+    const distance = methodShell.offsetHeight - window.innerHeight;
+    const progress = distance > 0 ? Math.max(0, Math.min(-rect.top / distance, 1)) : 0;
+    const index = Math.min(methodSteps.length - 1, Math.floor(progress * methodSteps.length));
+    if (index !== activeMethodStep) setMethodStage(index);
+    if (methodTrackFill) methodTrackFill.style.width = `${Math.min(progress * 125, 100)}%`;
+  };
+
+  if (methodSteps.length) setMethodStage(0);
+
   /* ---------- Progress bar ---------- */
   const progress = document.getElementById("progress");
   const onScroll = () => {
@@ -166,6 +231,7 @@
     if (progress && max > 0) {
       progress.style.transform = `scaleX(${Math.min(window.scrollY / max, 1)})`;
     }
+    updateMethodOnScroll();
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });

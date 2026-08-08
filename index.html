@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=29" />
   <link rel="stylesheet" href="assets/hero-avatar.css" />
   <link rel="preload" as="image" href="assets/avatar/neutral.webp" fetchpriority="high" />
 </head>
@@ -54,11 +54,11 @@
       <canvas class="contours" id="contours" aria-hidden="true"></canvas>
       <div class="sheet">
         <p class="cover-meta mono reveal">
-          <span>Trained as: Engineer</span>
+          <span class="meta-role"><span>Trained as:</span><strong>Engineer</strong></span>
           <span class="meta-dot">·</span>
-          <span>Practised as: Consultant</span>
+          <span class="meta-role"><span>Practised as:</span><strong>Consultant</strong></span>
           <span class="meta-dot">·</span>
-          <span>Thinking like: PM</span>
+          <span class="meta-role"><span>Thinking like:</span><strong>PM</strong></span>
         </p>
 
         <div class="cover-head">
@@ -71,10 +71,6 @@
             <p class="cover-thesis reveal">
               turns <em>ambiguity</em> into <span class="hl">shipped outcomes</span>.
             </p>
-
-            <p class="cover-re mono reveal">
-              Product &amp; Technology Consulting · Cornell SC Johnson School of Business, STEM MBA&nbsp;'26 · Merit Scholar
-            </p>
           </div>
           <div class="cover-side">
             <div class="cover-portrait reveal">
@@ -82,6 +78,10 @@
             </div>
           </div>
         </div>
+
+        <p class="cover-re mono reveal">
+          Product &amp; Technology Consulting · Cornell SC Johnson School of Business, STEM MBA&nbsp;'26 · Merit Scholar
+        </p>
 
         <div class="exec paper reveal">
           <span class="tape tape-l" aria-hidden="true"></span>
@@ -105,31 +105,34 @@
           </p>
 
           <div class="persona-clients">
-            <p class="mono creds-label">Client experience, by industry:</p>
-            <div class="client-wall">
-              <div class="client-wall-item">
-                <span class="client-wordmark">Organon</span>
+            <div class="client-ledger-head">
+              <p class="mono creds-label">Client experience, by industry</p>
+            </div>
+            <div class="client-wall" role="list" aria-label="Client experience by industry">
+              <div class="client-wall-item" role="listitem">
+                <span class="client-index mono">01</span>
                 <span class="client-industry-tag">Healthcare</span>
+                <div class="client-names"><span class="client-wordmark">Organon</span><span class="client-wordmark">Interwell Health</span></div>
               </div>
-              <div class="client-wall-item">
-                <span class="client-wordmark">Interwell Health</span>
-                <span class="client-industry-tag">Healthcare</span>
-              </div>
-              <div class="client-wall-item">
-                <span class="client-wordmark">Holiday Inn Club Vacations</span>
+              <div class="client-wall-item" role="listitem">
+                <span class="client-index mono">02</span>
                 <span class="client-industry-tag">Hospitality</span>
+                <div class="client-names"><span class="client-wordmark">Holiday Inn Club Vacations</span></div>
               </div>
-              <div class="client-wall-item">
-                <span class="client-wordmark">Wabtec</span>
-                <span class="client-industry-tag">Automotive</span>
+              <div class="client-wall-item" role="listitem">
+                <span class="client-index mono">03</span>
+                <span class="client-industry-tag">Mobility</span>
+                <div class="client-names"><span class="client-wordmark">Wabtec</span></div>
               </div>
-              <div class="client-wall-item">
-                <span class="client-wordmark">Disney</span>
-                <span class="client-industry-tag">Entertainment &amp; Media</span>
+              <div class="client-wall-item" role="listitem">
+                <span class="client-index mono">04</span>
+                <span class="client-industry-tag">Media</span>
+                <div class="client-names"><span class="client-wordmark">Disney</span></div>
               </div>
-              <div class="client-wall-item">
-                <span class="client-wordmark">Nestlé</span>
-                <span class="client-industry-tag">FMCG</span>
+              <div class="client-wall-item" role="listitem">
+                <span class="client-index mono">05</span>
+                <span class="client-industry-tag">Consumer</span>
+                <div class="client-names"><span class="client-wordmark">Nestlé</span></div>
               </div>
             </div>
           </div>
@@ -176,6 +179,95 @@
         </div>
         <p class="numbers-foot mono reveal">Reported across programs at Capgemini → Tech Mahindra → Accenture → Wabtec → Holiday Inn Club Vacations.</p>
       </div>
+
+    <!-- ============ CASE OPERATING MODEL ============ -->
+    <div class="method" id="method" aria-labelledby="method-title">
+      <div class="method-scroll-shell">
+        <div class="sheet method-sticky">
+          <div class="method-heading">
+            <h2 class="sec-head" id="method-title">My case operating model</h2>
+            <p class="sec-sub">A repeatable product-consulting system: discover the problem, shape the operating model, de-risk delivery, and scale adoption.</p>
+          </div>
+
+          <div class="method-board">
+            <div class="method-track" role="tablist" aria-label="Case operating model stages">
+              <div class="method-track-rail" aria-hidden="true"><span class="method-track-fill" id="methodTrackFill"></span></div>
+              <button class="method-step is-active" id="method-tab-1" type="button" role="tab" aria-selected="true" aria-controls="method-panel-1" data-method-step="0">
+                <svg class="method-step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                <span class="method-step-name">Discover</span>
+              </button>
+              <button class="method-step" id="method-tab-2" type="button" role="tab" aria-selected="false" aria-controls="method-panel-2" data-method-step="1">
+                <svg class="method-step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                <span class="method-step-name">Define</span>
+              </button>
+              <button class="method-step" id="method-tab-3" type="button" role="tab" aria-selected="false" aria-controls="method-panel-3" data-method-step="2">
+                <svg class="method-step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.1 14c.2-.7.6-1.2 1.2-1.8A6 6 0 1 0 7.7 12.2c.6.6 1 1.1 1.2 1.8"></path></svg>
+                <span class="method-step-name">Design</span>
+              </button>
+              <button class="method-step" id="method-tab-4" type="button" role="tab" aria-selected="false" aria-controls="method-panel-4" data-method-step="3">
+                <svg class="method-step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 7"></path></svg>
+                <span class="method-step-name">Deliver</span>
+              </button>
+              <button class="method-step" id="method-tab-5" type="button" role="tab" aria-selected="false" aria-controls="method-panel-5" data-method-step="4">
+                <svg class="method-step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"></path><path d="M16 7h6v6"></path></svg>
+                <span class="method-step-name">Scale</span>
+              </button>
+            </div>
+
+            <div class="method-evidence">
+              <div class="method-evidence-index" aria-hidden="true"><span id="methodActiveIndex">01</span></div>
+              <div class="method-copy-stack" aria-live="polite">
+                <article class="method-copy is-active" id="method-panel-1" role="tabpanel" aria-labelledby="method-tab-1" data-method-panel="0">
+                  <p class="method-kicker mono">Find the actual problem</p>
+                  <h3>Start where the work really happens.</h3>
+                  <p>I listen for the gap between the process on paper and the decisions people make under pressure. That is usually where the highest-leverage problem is hiding.</p>
+                  <ul class="method-artifacts" aria-label="Discover activities">
+                    <li>Stakeholder interviews</li><li>Workflow walkthroughs</li><li>Research synthesis</li><li>Problem framing</li>
+                  </ul>
+                </article>
+                <article class="method-copy" id="method-panel-2" role="tabpanel" aria-labelledby="method-tab-2" data-method-panel="1" hidden>
+                  <p class="method-kicker mono">Turn evidence into a choice</p>
+                  <h3>Make the problem fundable and measurable.</h3>
+                  <p>I connect customer friction to business implications, expose constraints early, and define the value case and measures that will keep the team honest.</p>
+                  <ul class="method-artifacts" aria-label="Define activities">
+                    <li>Business implications</li><li>Personas</li><li>KPIs</li><li>System constraints</li><li>Value case</li>
+                  </ul>
+                </article>
+                <article class="method-copy" id="method-panel-3" role="tabpanel" aria-labelledby="method-tab-3" data-method-panel="2" hidden>
+                  <p class="method-kicker mono">Shape the smallest credible bet</p>
+                  <h3>Design the product and the path to it.</h3>
+                  <p>I translate the strategy into an executable model: what ships first, how data and systems move, what users experience, and what the team needs next.</p>
+                  <ul class="method-artifacts" aria-label="Design activities">
+                    <li>Roadmap</li><li>MVP scope</li><li>APIs &amp; data flows</li><li>UX &amp; process journeys</li><li>Backlog</li>
+                  </ul>
+                </article>
+                <article class="method-copy" id="method-panel-4" role="tabpanel" aria-labelledby="method-tab-4" data-method-panel="3" hidden>
+                  <p class="method-kicker mono">De-risk the handoff</p>
+                  <h3>Keep decisions, delivery, and adoption together.</h3>
+                  <p>I stay close enough to the build to resolve tradeoffs quickly, align the functions around them, and prepare the people and controls the launch depends on.</p>
+                  <ul class="method-artifacts" aria-label="Deliver activities">
+                    <li>Cross-functional alignment</li><li>Risk controls</li><li>Build support</li><li>Change readiness</li>
+                  </ul>
+                </article>
+                <article class="method-copy" id="method-panel-5" role="tabpanel" aria-labelledby="method-tab-5" data-method-panel="4" hidden>
+                  <p class="method-kicker mono">Make the win repeatable</p>
+                  <h3>Leave behind a system, not a dependency.</h3>
+                  <p>I convert the delivered solution into reusable patterns, governance, and enablement so the organization can carry the capability forward without heroic effort.</p>
+                  <ul class="method-artifacts" aria-label="Scale activities">
+                    <li>Reusable assets</li><li>Governance</li><li>Training artifacts</li><li>Self-service patterns</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+
+            <div class="method-scroll-note mono">
+              <span>Scroll to advance</span>
+              <span><strong id="methodActiveCount">01</strong> / 05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     </section>
 
     <!-- ============ THE 2x2 ============ -->
@@ -249,7 +341,7 @@
               <p>Made the case to test the demand hypothesis first: one aggregator integration, live in two months, reusing the portal's existing API layer instead of new infrastructure. Once the pattern proved repeatable, extended it to three more aggregators over six months — each faster than the last, onboarding time falling from 10 days to 3.</p>
             </div>
           </div>
-          <p class="sowhat"><span class="mono">So what →</span> engagement went from 20% to 90%, four aggregators live, and operating costs down 80% — by reusing what already existed instead of building new.</p>
+          <p class="sowhat"><span class="mono">So what →</span> engagement went from <span class="outcome-hl">20% to 90%</span>, <span class="outcome-hl">four aggregators live</span>, and <span class="outcome-hl">operating costs down 80%</span> — by reusing what already existed instead of building new.</p>
         </article>
 
         <article class="exhibit paper reveal" id="ex-b">
@@ -274,7 +366,7 @@
               <p>Designed the MuleSoft architecture across SAP, Salesforce, and the MES layer with retry and recovery built as a shared component, not per-flow error handling — every integration inherited the same guarantee by default. Weeks after go-live, an unplanned outage took the pipeline down for roughly fifteen minutes.</p>
             </div>
           </div>
-          <p class="sowhat"><span class="mono">So what →</span> 10,000+ manufacturing records recovered in-flight, with no manual reconciliation and no records rebuilt by hand — the guarantee held on the first real test, not just in UAT.</p>
+          <p class="sowhat"><span class="mono">So what →</span> <span class="outcome-hl">10,000+ manufacturing records recovered in-flight</span>, with <span class="outcome-hl">no manual reconciliation</span> and no records rebuilt by hand — the guarantee held on the first real test, not just in UAT.</p>
         </article>
 
         <article class="exhibit paper reveal" id="ex-c">
@@ -299,7 +391,7 @@
               <p>Compass Navigation Glasses — phase one of a reworked Meta glasses experience, prioritized directly against the pain points the interviews ranked and built on hardware users already wear rather than a device that announces itself. Cues arrive on the user's terms, not the device's, reduced to only what the research showed people actually wanted. Validated with 50+ participants for usability and ease of use.</p>
             </div>
           </div>
-          <p class="sowhat"><span class="mono">So what →</span> the users told us the alerts were the problem. Nobody designing from assumptions would have removed a feature to make the product work better.</p>
+          <p class="sowhat"><span class="mono">So what →</span> the users told us <span class="outcome-hl">the alerts were the problem</span>. Nobody designing from assumptions would have removed a feature to make the product work better.</p>
         </article>
 
         <article class="exhibit paper reveal" id="ex-d">
@@ -324,7 +416,7 @@
               <p>Defined a phased roadmap for a social co-viewing layer, built an end-to-end Figma prototype, and delivered the business case linking session duration directly to ad inventory.</p>
             </div>
           </div>
-          <p class="sowhat"><span class="mono">So what →</span> attention retention isn't a metaphor here — it's the business case that turns session duration into ad inventory.</p>
+          <p class="sowhat"><span class="mono">So what →</span> attention retention isn't a metaphor here — it's the business case that <span class="outcome-hl">turns session duration into ad inventory</span>.</p>
         </article>
 
         <div class="ex-more reveal">
@@ -429,16 +521,34 @@
         </div>
 
         <div class="creds reveal">
-          <p class="mono creds-label">Credentials, stamped:</p>
-          <ul class="cred-chips">
-            <li>Cornell Tech MBA '26 (STEM)</li>
-            <li>B.E. Electrical, Electronics &amp; Communications</li>
-            <li>Product Management Certificate</li>
-            <li>Salesforce Certified Platform App Builder</li>
-            <li>Google Ads Apps Certification</li>
-            <li>MuleSoft Architect &amp; Ambassador '26</li>
-            <li>Pinnacle Award · Cheer Award · Forte Fellow</li>
-          </ul>
+          <div class="creds-head">
+            <p class="mono creds-label">Credentials, stamped</p>
+            <p class="hand">evidence, not adjectives</p>
+          </div>
+          <div class="credential-groups">
+            <div class="credential-group credential-group-education">
+              <h3 class="mono"><span>01</span> Education</h3>
+              <ul class="cred-chips">
+                <li><span class="cred-type mono">Graduate degree</span><strong>Cornell Tech MBA '26 (STEM)</strong></li>
+                <li><span class="cred-type mono">Undergraduate degree</span><strong>B.E. Electrical, Electronics &amp; Communications</strong></li>
+              </ul>
+            </div>
+            <div class="credential-group credential-group-certifications">
+              <h3 class="mono"><span>02</span> Certifications</h3>
+              <ul class="cred-chips">
+                <li><strong>Product Management Certificate</strong></li>
+                <li><strong>Salesforce Certified Platform App Builder</strong></li>
+                <li><strong>Google Ads Apps Certification</strong></li>
+                <li><strong>MuleSoft Architect &amp; Ambassador '26</strong></li>
+              </ul>
+            </div>
+            <div class="credential-group credential-group-recognition">
+              <h3 class="mono"><span>03</span> Recognition</h3>
+              <ul class="cred-chips">
+                <li><strong>Pinnacle Award · Cheer Award · Forte Fellow</strong></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -476,13 +586,13 @@
           <span class="tape tape-r" aria-hidden="true"></span>
           <h2 class="memo-title"><span class="sec-no mono">07</span> Recommended next steps</h2>
           <ol class="memo-list">
-            <li><span class="mono">01</span> Open the <a href="assets/resume.pdf" target="_blank" rel="noopener">resume</a>. Two pages, no surprises.</li>
+            <li><span class="mono">01</span> Open the <a href="assets/resume.pdf" target="_blank" rel="noopener">resume</a>. One page, no surprises.</li>
             <li><span class="mono">02</span> Connect on <a href="https://www.linkedin.com/in/kandhadaianusha/" target="_blank" rel="noopener">LinkedIn</a> — fastest route to a reply.</li>
             <li><span class="mono">03</span> Skim the <a href="https://medium.com/@kandhadaianusha06" target="_blank" rel="noopener">writing</a> if you want the voice before the call.</li>
           </ol>
           <div class="memo-cta">
             <a class="btn btn-primary" href="https://calendly.com/kandhadaianusha06/30min" target="_blank" rel="noopener">Schedule the conversation ↗</a>
-            <a class="btn" href="https://medium.com/@kandhadaianusha06" target="_blank" rel="noopener">Read the writing ↗</a>
+            <a class="btn" href="mailto:ak2679@cornell.edu">Shoot me an email ↗</a>
           </div>
           <div class="memo-note" aria-hidden="true">
             <p class="hand">good openers: APIs, inclusive design, NYC</p>
@@ -509,6 +619,6 @@
   <noscript><style>.reveal, .reveal-stamp { opacity: 1 !important; transform: none !important; } .draw { stroke-dashoffset: 0 !important; } .hl { background-size: 100% 46% !important; }</style></noscript>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
