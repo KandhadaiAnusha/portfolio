@@ -284,10 +284,11 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .meta-dot { color: var(--red); }
 .cover-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   gap: 16px;
 }
+.cover-text { min-width: 0; }
 .cover-side {
   flex-shrink: 0;
   display: flex;
@@ -337,7 +338,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .cover-thesis {
   font-size: clamp(26px, 3.6vw, 42px);
   font-weight: 400;
-  margin-top: 36px;
+  margin-top: 10px;
   max-width: 720px;
 }
 .cover-thesis em { font-style: italic; color: var(--red); }
