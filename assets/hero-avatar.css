@@ -1,5 +1,5 @@
 /* ============================================================
-   Inline hero avatar — shared by v2 & v3.
+   Inline hero avatar.
    Frames crossfade in place: neutral → blink (idle) → wave+smile (on scroll).
    Theme via CSS custom properties, set per-site:
      --ha-caption-bg, --ha-caption-ink, --ha-caption-border,

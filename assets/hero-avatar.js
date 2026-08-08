@@ -1,5 +1,5 @@
 /* ============================================================
-   Inline hero avatar — shared by v2 & v3.
+   Inline hero avatar.
    Renders into any element with [data-hero-avatar].
    Config: window.HERO_AVATAR = { base, caption: {title, text, ctaHref, ctaText} }
 
@@ -13,7 +13,7 @@
   "use strict";
 
   const cfg = window.HERO_AVATAR || {};
-  const base = cfg.base || "../assets/character/";
+  const base = cfg.base || "assets/character/";
   const FRAMES = {
     neutral: base + "neutral.webp",
     blink: base + "blink.webp",

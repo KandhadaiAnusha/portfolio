@@ -1,26 +1,20 @@
 # Anusha Kandhadai — Portfolio
 
-A portfolio for product management and consulting roles — in **two designs**:
-
-| Version | URL | Look |
-|---|---|---|
-| **v1 — Editorial** | `/` (root) | Dark ink + warm gold, Fraunces serif, floating pill nav, impact metrics, sector-tagged case studies |
-| **v2 — Neon** | `/v2/` | Near-black + violet glows, huge Archivo display type, typewriter roles, numbered work list, tech-stack marquee (inspired by redoyanulhaque.me) |
-| **v3 — Strategy Brief** | `/v3/` | Warm paper + red pen. The site *is* a consulting document: stamped cover, executive summary, an interactive 2×2 of her projects, McKinsey-style exhibits with action titles, career as release notes. GSAP scroll choreography + hand-drawn SVG annotations |
-
-All three share the same facts and the same `assets/` folder. Keep whichever you prefer —
-or deploy one and keep the others as spares.
+A portfolio for product management and consulting roles — **"The Strategy Brief"**.
+Warm paper + red pen. The site *is* a consulting document: stamped cover, executive
+summary, an interactive 2×2 of her projects, McKinsey-style exhibits with action
+titles, career as release notes. GSAP scroll choreography + hand-drawn SVG
+annotations.
 
 ## Stack
 
 Plain HTML + CSS + vanilla JS. No build step, no dependencies (fonts load from Google Fonts).
 
 ```
-index.html    — v1 content
-styles.css    — v1 design system & layout
-script.js     — v1 reveal animations, role rotator, counters, nav, mobile menu
-v2/           — v2 (neon) version: index.html + styles.css + script.js
-assets/       — profile.jpg + resume.pdf go here (see assets/README.md), shared by both
+index.html    — site content
+styles.css    — design system & layout
+script.js     — scroll choreography, 2×2 matrix, changelog, nav
+assets/       — profile.jpg + resume.pdf go here (see assets/README.md)
 ```
 
 ## Run locally

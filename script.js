@@ -1,4 +1,4 @@
-/* Anusha Kandhadai — Portfolio interactions */
+/* Anusha Kandhadai — Portfolio · "The Strategy Brief" */
 (function () {
   "use strict";
 
@@ -7,86 +7,109 @@
   const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches || isStatic;
 
-  /* ---------- Nav: scrolled state ---------- */
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 24);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  /* ---------- Contour-line canvas (the terrain of ambiguity) ---------- */
+  const canvas = document.getElementById("contours");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, raf = null, running = false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  /* ---------- Mobile menu ---------- */
-  const burger = document.getElementById("navBurger");
-  const menu = document.getElementById("mobileMenu");
-  const menuLinks = () => [...menu.querySelectorAll("a")];
-  const setMenu = (open) => {
-    burger.classList.toggle("open", open);
-    menu.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-hidden", String(!open));
-    document.body.style.overflow = open ? "hidden" : "";
-    if (open) {
-      const first = menuLinks()[0];
-      if (first) first.focus();
-    } else {
-      burger.focus();
-    }
-  };
-  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  document.addEventListener("keydown", (e) => {
-    if (!menu.classList.contains("open")) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      setMenu(false);
-      return;
-    }
-    if (e.key === "Tab") {
-      const links = menuLinks();
-      const first = links[0];
-      const last = links[links.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 1;
+      const lines = 16;
+      for (let i = 0; i < lines; i++) {
+        const y0 = ((i + 0.5) / lines) * h;
+        const fade = 1 - Math.abs(i / lines - 0.45) * 1.4;
+        ctx.strokeStyle = `rgba(11, 61, 56, ${0.16 * Math.max(fade, 0.15)})`;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 7) {
+          const y =
+            y0 +
+            26 * Math.sin(x * 0.0042 + t * 0.00028 + i * 0.85) +
+            12 * Math.sin(x * 0.011 - t * 0.00042 + i * 1.4) +
+            5 * Math.sin(x * 0.023 + t * 0.0006 + i * 2.1);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
       }
-    }
-  });
+    };
 
-  /* ---------- Active nav link ---------- */
-  const sections = [...document.querySelectorAll("section[id]")];
-  const navLinks = [...document.querySelectorAll(".nav-links a")];
-  const linkFor = (id) => navLinks.find((a) => a.getAttribute("href") === "#" + id);
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((a) => a.classList.remove("active"));
-        const link = linkFor(entry.target.id);
-        if (link) link.classList.add("active");
+    const loop = (t) => {
+      draw(t);
+      if (running) raf = requestAnimationFrame(loop);
+    };
+
+    resize();
+    window.addEventListener("resize", () => { resize(); if (!running) draw(0); });
+
+    if (prefersReducedMotion) {
+      draw(0);
+    } else {
+      // Only animate while the cover is on screen.
+      const coverWatch = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !running) {
+            running = true;
+            raf = requestAnimationFrame(loop);
+          } else if (!entry.isIntersecting && running) {
+            running = false;
+            if (raf) cancelAnimationFrame(raf);
+          }
+        });
       });
-    },
-    { rootMargin: "-40% 0px -55% 0px" }
-  );
-  sections.forEach((s) => sectionObserver.observe(s));
+      coverWatch.observe(canvas);
+    }
+  }
+
+  /* ---------- SVG draw-on (red pen) ---------- */
+  const drawPaths = [...document.querySelectorAll("svg .draw")];
+  if (!prefersReducedMotion) {
+    drawPaths.forEach((p) => {
+      const L = p.getTotalLength();
+      p.style.strokeDasharray = L;
+      p.style.strokeDashoffset = L;
+    });
+    const svgs = [...new Set(drawPaths.map((p) => p.closest("svg")))];
+    const drawObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.querySelectorAll(".draw").forEach((p, i) => {
+            setTimeout(() => { p.style.strokeDashoffset = 0; }, i * 260);
+          });
+          drawObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    svgs.forEach((s) => drawObserver.observe(s));
+  }
 
   /* ---------- Reveal on scroll ---------- */
-  const reveals = document.querySelectorAll(".reveal");
+  const reveals = document.querySelectorAll(".reveal, .reveal-stamp");
   if (prefersReducedMotion) {
     reveals.forEach((el) => el.classList.add("in"));
   } else {
+    // Stagger the cover's own reveals on load.
+    document.querySelectorAll(".cover .reveal").forEach((el, i) => {
+      el.style.transitionDelay = `${i * 130}ms`;
+      setTimeout(() => { el.style.transitionDelay = ""; }, i * 130 + 1000);
+    });
     const revealObserver = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry, i) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target;
-            const delay = Math.min(i * 70, 350);
-            el.style.transitionDelay = `${delay}ms`;
-            el.classList.add("in");
-            // Clear the stagger delay once the reveal lands so hover
-            // transitions on cards aren't lagged by it.
-            setTimeout(() => { el.style.transitionDelay = ""; }, delay + 950);
-            revealObserver.unobserve(el);
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
           }
         });
       },
@@ -95,34 +118,14 @@
     reveals.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ---------- Rotating role ---------- */
-  const rotator = document.getElementById("roleRotator");
-  if (rotator && !prefersReducedMotion) {
-    const roles = [...rotator.querySelectorAll(".role")];
-    let idx = 0;
-    setInterval(() => {
-      const current = roles[idx];
-      idx = (idx + 1) % roles.length;
-      const next = roles[idx];
-      current.classList.remove("is-active");
-      current.classList.add("is-leaving");
-      next.classList.remove("is-leaving");
-      next.classList.add("is-active");
-      setTimeout(() => current.classList.remove("is-leaving"), 700);
-    }, 2800);
-  }
-
-  /* ---------- Animated counters ---------- */
+  /* ---------- Counters ---------- */
   const counters = document.querySelectorAll(".count");
   const runCounter = (el) => {
     const target = parseInt(el.dataset.count, 10);
-    if (prefersReducedMotion) { el.textContent = target; return; }
-    const duration = 1400;
     const start = performance.now();
     const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target);
+      const p = Math.min((now - start) / 1300, 1);
+      el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -144,21 +147,109 @@
     counters.forEach((c) => counterObserver.observe(c));
   }
 
-  /* ---------- Cursor spotlight (desktop only) ---------- */
-  const spotlight = document.querySelector(".spotlight");
-  if (spotlight && !prefersReducedMotion && matchMedia("(pointer: fine)").matches) {
-    let raf = null;
-    window.addEventListener("mousemove", (e) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        spotlight.style.setProperty("--mx", e.clientX + "px");
-        spotlight.style.setProperty("--my", e.clientY + "px");
-        raf = null;
+  /* ---------- 2×2 dots → exhibits ---------- */
+  document.querySelectorAll(".dot[data-target]").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const target = document.getElementById(dot.dataset.target);
+      if (!target) return;
+      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+      target.style.outline = "2.5px solid var(--red)";
+      target.style.outlineOffset = "6px";
+      setTimeout(() => { target.style.outline = ""; target.style.outlineOffset = ""; }, 1600);
+    });
+  });
+
+  /* ---------- Progress bar ---------- */
+  const progress = document.getElementById("progress");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress && max > 0) {
+      progress.style.transform = `scaleX(${Math.min(window.scrollY / max, 1)})`;
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Active nav ---------- */
+  const navLinks = [...document.querySelectorAll(".mast-nav a")];
+  const secObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.remove("active"));
+        const link = navLinks.find((a) => a.getAttribute("href") === "#" + entry.target.id);
+        if (link) link.classList.add("active");
       });
-    }, { passive: true });
-  }
+    },
+    { rootMargin: "-30% 0px -60% 0px" }
+  );
+  document.querySelectorAll("section[id]").forEach((s) => secObserver.observe(s));
+
+  /* ---------- Mobile menu (with focus management) ---------- */
+  const burger = document.getElementById("navBurger");
+  const menu = document.getElementById("mobileMenu");
+  const menuLinks = () => [...menu.querySelectorAll("a")];
+  const setMenu = (open) => {
+    burger.classList.toggle("open", open);
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-hidden", String(!open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      const first = menuLinks()[0];
+      if (first) first.focus();
+    } else {
+      burger.focus();
+    }
+  };
+  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (!menu.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false); return; }
+    if (e.key === "Tab") {
+      const links = menuLinks();
+      const first = links[0], last = links[links.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   /* ---------- Footer year ---------- */
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- GSAP seasoning (optional enhancement) ---------- */
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 2×2 dots pop in together like a partner placing all the magnets at once.
+    gsap.from(".dot .dot-mark", {
+      scale: 0,
+      duration: 0.6,
+      ease: "back.out(2.2)",
+      scrollTrigger: { trigger: ".matrix-stage", start: "top 70%" },
+    });
+
+    // Contours drift slightly slower than the page (paper depth).
+    gsap.to(".contours", {
+      yPercent: 18,
+      ease: "none",
+      scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true },
+    });
+
+    // Stamp gets a tiny press on scroll back past it.
+    gsap.to(".stamp", {
+      rotate: -6,
+      ease: "none",
+      scrollTrigger: { trigger: ".cover", start: "top top", end: "40% top", scrub: true },
+    });
+
+    // Sticky notes drift apart subtly as you scroll through them.
+    gsap.to(".sticky-row", {
+      y: -14,
+      ease: "none",
+      scrollTrigger: { trigger: ".numbers", start: "top bottom", end: "bottom top", scrub: true },
+    });
+  }
 })();
